@@ -21,3 +21,7 @@
 ## 版本在哪改
 
 修改 `runner/versions.env` 中 Lean、Mathlib 与四个 Comparator 链工具的固定版本；workflow 默认读取该文件，手动输入 `mathlib_rev` 时使用输入的 revision。
+
+## 许可证
+
+本仓自己的代码与文档采用 Apache License 2.0（见 `LICENSE`）。`fixtures/public/core1/` 下的 Lean 文件来自上游 Core1 研究线，沿用其 MIT 许可证（见该目录的 `LICENSE`）；`fixtures/public/challenge/` 由这些文件派生，同样适用该 MIT 许可证。
