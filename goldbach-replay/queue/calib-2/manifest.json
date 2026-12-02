@@ -1,0 +1,28 @@
+{
+  "batch": "calib-2",
+  "items": [
+    {
+      "id": "c2-10-pos",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split"
+    },
+    {
+      "id": "c2-10-neg",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split",
+      "statement_of": 11
+    },
+    {
+      "id": "c2-12-pos",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor"
+    },
+    {
+      "id": "c2-12-neg",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+      "statement_of": 13
+    }
+  ],
+  "candidate_timeout_s": 9000
+}
