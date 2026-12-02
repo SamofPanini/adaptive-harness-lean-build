@@ -1,0 +1,27 @@
+name: bad
+on:
+  push:
+    branches: [bad-x]
+jobs:
+  a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180   # measured: 10m
+    strategy:
+      matrix:
+        i: [0, 1, 2]
+    steps:
+      - run: |
+          set -eu
+          python3 build_ctx.py a b | tee log.txt
+          echo done | tee -a x.txt
+      - run: |
+          set -u
+          for c in pos neg; do node tools/check-lean.mjs f s check; done
+  b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        i: [0, 1]
+    steps:
+      - run: echo hi
