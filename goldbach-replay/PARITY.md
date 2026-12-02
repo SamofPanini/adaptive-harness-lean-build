@@ -14,4 +14,4 @@ upstream: CGandGameEngineLearner/goldbach-proofs@744ebd0d4c62ae4b46b5673dd20bb34
 | 放置文件并锁定目录树 | 改写 | judge_task.py 写入候选文件并在检查后删除；未见上游的 outsider 账户、目录权限和检查前哈希。理由不明，待查。 |
 | 对文件运行 BASE checker | 改写 | judge_task.py 调用同一 check-lean 命令并设置 timeout；未见上游的 systemd 内存限制、锁定账户、采样和构建归属检查。理由不明，待查。 |
 | 打印 checker 诊断、MANIFEST 和 verdict | 改写 | judge_task.py 保存 checker stdout/stderr 和结果行；未见上游的哈希比对及相同 verdict 输出逻辑。理由不明，待查。 |
-| 从完整构建输出补印每个失败构建的前几条错误 | 省略 | 没有理由：搬运时漏掉了。后果是失败构建的诊断只剩 check-lean 转出的最后若干行，常缺首个报错。待补。 |
+| 从完整构建输出补印每个失败构建的前几条错误 | 改写 | 起初漏掉了（失败构建的诊断只剩最后若干行）。现由 `lake-log.sh` 保留每次 lake 调用的完整输出，`judge_task.py` 用同样的筛选（每个失败构建至多 8 处匹配、各带后 15 行）补印；放在日志最前面而不是 checker 输出之后，因为日志截取时保留的是开头。 |
