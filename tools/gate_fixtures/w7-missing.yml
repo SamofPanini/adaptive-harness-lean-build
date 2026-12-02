@@ -1,0 +1,7 @@
+name: w7
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: git remote add upstream https://github.com/example/upstream.git

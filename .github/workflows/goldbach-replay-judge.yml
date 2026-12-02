@@ -1,6 +1,7 @@
 name: goldbach-replay-judge
 # Replays tasks of the public goldbach-proofs platform: each candidate file is judged by the
 # platform's own checker (tools/check-lean.mjs) at the parent commit of the task's verification.
+# parity-table: goldbach-replay/PARITY.md
 on:
   push:
     branches: ['gr0j/**']
