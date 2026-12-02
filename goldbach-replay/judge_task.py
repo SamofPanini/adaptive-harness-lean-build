@@ -8,7 +8,7 @@ For each manifest item {id, i, lemma, statement_of?}:
   scope check fails          -> REJECTED / stage=scope (the checker is not run)
   check-lean exit 0          -> ACCEPTED
   exit 1                     -> REJECTED / stage=check (reason = last `REJECTED (...)` line)
-  exit 124 or 137            -> TIMEOUT (per-candidate limit: manifest `candidate_timeout_s`, default 1200, at most 10800)
+  exit 124 or 137            -> TIMEOUT (per-candidate limit: item or manifest `candidate_timeout_s`, default 1200, at most 10800)
   exit 3 or anything else    -> CHECKER_FAULT
 `statement_of` (default: i) picks whose recorded statement the candidate is checked against.
 The log returned is stdout + stderr of the checker, first 3000 and last 1000 characters.
@@ -34,6 +34,9 @@ items = [x for x in man['items'] if x['i'] == I]
 if not items:
     sys.exit('stop: no items for task %d in this batch' % I)
 for x in items:
+    lim = int(x.get('candidate_timeout_s', LIMIT))
+    if not 60 <= lim <= 10800:
+        sys.exit('stop: item %s candidate_timeout_s %d out of range' % (x['id'], lim))
     if x['lemma'] != t['lemma']:
         sys.exit('stop: item %s names lemma %s, tasks.json has %s' % (x['id'], x['lemma'], t['lemma']))
     if not (Q / (x['id'] + '.lean')).is_file():
@@ -60,7 +63,7 @@ for x in items:
         target.write_text(src, encoding='utf-8')
         t0 = time.time()
         try:
-            r = subprocess.run(['timeout', '-k', '30', str(LIMIT), 'node', 'tools/check-lean.mjs', t['file'], str(stmt), 'check'],
+            r = subprocess.run(['timeout', '-k', '30', str(int(x.get('candidate_timeout_s', LIMIT))), 'node', 'tools/check-lean.mjs', t['file'], str(stmt), 'check'],
                                cwd=BASE, env=env, capture_output=True)
             code, so, se = r.returncode, r.stdout.decode('utf-8', 'replace'), r.stderr.decode('utf-8', 'replace')
         finally:
