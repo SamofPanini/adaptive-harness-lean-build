@@ -49,7 +49,7 @@ if target.exists():
 OUT.mkdir(parents=True, exist_ok=True)
 env = {'HOME': os.environ['HOME'], 'LANG': 'C.UTF-8',
        'PATH': '%s:%s:/usr/bin:/bin' % (os.environ['TC_BIN'], os.environ['NODE_BIN']),
-       'GOLDBACH_REAL_LAKE': str(Path(__file__).resolve().parent / 'lake-log.sh'), 'LAKE_REAL': os.environ['TC_BIN'] + '/lake',
+       'GOLDBACH_REAL_LAKE': str(Path(__file__).resolve().parent / 'lake-log.sh'), 'GOLDBACH_TC_BIN': os.environ['TC_BIN'],
        'GOLDBACH_HOME': os.environ['GOLDBACH_HOME']}
 if not os.access(env['GOLDBACH_REAL_LAKE'], os.X_OK):
     sys.exit('stop: lake-log.sh is not executable')
