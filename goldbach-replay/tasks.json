@@ -1,0 +1,149 @@
+{
+ "source": "CGandGameEngineLearner/goldbach-proofs",
+ "tasks": [
+  {
+   "i": 0,
+   "lemma": "L-goldbach-cut-09d6deb0cd8ac6095c15f4bf",
+   "module": "Conjectures.Cuts.Task09d6deb0cd8ac6095c15f4bf",
+   "file": "lean/Conjectures/Cuts/Task09d6deb0cd8ac6095c15f4bf.lean",
+   "parent": "b42dc637ce79b346642e3954593d442f45199179",
+   "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (9000000000 : ℕ) → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+   "statement_sha256": "882271b72ba3972846504028a65a758b751fc75437bb7fcf0f6a138db4612542"
+  },
+  {
+   "i": 1,
+   "lemma": "L-goldbach-cut-aed3b0d3a855f85f9952a558",
+   "module": "Conjectures.Cuts.Taskaed3b0d3a855f85f9952a558",
+   "file": "lean/Conjectures/Cuts/Taskaed3b0d3a855f85f9952a558.lean",
+   "parent": "3b6bc0701345d2e0331f4fb3a50a44cddb0ef4a0",
+   "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → (9000000000 : ℕ) < x3 → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+   "statement_sha256": "e7f471f8c4db3a0f54551cc285fd2d63d03d89d8b3c3a8ae23427287481a5f69"
+  },
+  {
+   "i": 2,
+   "lemma": "L-goldbach-cut-31d10d83c9e7c45cb4a3a1a1",
+   "module": "Conjectures.Cuts.Task31d10d83c9e7c45cb4a3a1a1",
+   "file": "lean/Conjectures/Cuts/Task31d10d83c9e7c45cb4a3a1a1.lean",
+   "parent": "917bb869604012317c7da9c3d5fdc2b4cbe1350a",
+   "statement": "∀ (x1 : ℝ), (75 : ℝ) * (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+   "statement_sha256": "32285f6413e9f96ecefc23d90a1c5de71f2688228987c0d11b5b15a9cac4f4db"
+  },
+  {
+   "i": 3,
+   "lemma": "L-goldbach-rfc11-top316-lower-seam-extension",
+   "module": "Conjectures.Goldbach.Rfc11Top316LowerSeamExtension",
+   "file": "lean/Conjectures/Goldbach/Rfc11Top316LowerSeamExtension.lean",
+   "parent": "67d7e9ee3db72e35b6733001766632b3a7291dbd",
+   "statement": "(fun (lo hi : ℕ) => ∀ n : ℕ, lo≤n → n<hi → 2∣n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q=n) (10^316-32768) (10^316-24576)",
+   "statement_sha256": "e95da6721621203e22f9fd4074116c338cfafa4a98be95bb81e3865746ff7ea1"
+  },
+  {
+   "i": 4,
+   "lemma": "L-goldbach-cut-a72f1e6a2739ec34a31b5ec0",
+   "module": "Conjectures.Cuts.Taska72f1e6a2739ec34a31b5ec0",
+   "file": "lean/Conjectures/Cuts/Taska72f1e6a2739ec34a31b5ec0.lean",
+   "parent": "7b93089479cf39055833f90d242ae81e7f378afa",
+   "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10000000000 : ℕ) → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+   "statement_sha256": "dc15c4852b76060ad7c1fa5cd8bdbd641e05c2e032c18d6567330bbbc64213b2"
+  },
+  {
+   "i": 5,
+   "lemma": "L-goldbach-cut-4ebebaabe61f88e59ca9776b",
+   "module": "Conjectures.Cuts.Task4ebebaabe61f88e59ca9776b",
+   "file": "lean/Conjectures/Cuts/Task4ebebaabe61f88e59ca9776b.lean",
+   "parent": "e50c920cccb3873d70b05a55ea2828c13bd0844b",
+   "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → (30 : ℕ) < x1 → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10000000000 : ℕ) → |∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+   "statement_sha256": "0c79bd298e1d71b5d1b038711c8281c2da84db42bc43081ae89e9bdf4fd4416e"
+  },
+  {
+   "i": 6,
+   "lemma": "L-goldbach-cut-6f12aa5e951b69594961b022",
+   "module": "Conjectures.Cuts.Task6f12aa5e951b69594961b022",
+   "file": "lean/Conjectures/Cuts/Task6f12aa5e951b69594961b022.lean",
+   "parent": "a4b7a9c970f9e74661f8690f8da99e9a6ac116bb",
+   "statement": "∀ x1 ≤ (10 : ℝ) ^ (11 : ℕ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+   "statement_sha256": "2551ad273768100efd8b368b32bec1cf28ad80ae73413ca1ffa63ce5ee3ce38d"
+  },
+  {
+   "i": 7,
+   "lemma": "L-goldbach-frontier-grh-goldbach-transfer",
+   "module": "Conjectures.Goldbach.FrontierGrhGoldbachTransfer",
+   "file": "lean/Conjectures/Goldbach/FrontierGrhGoldbachTransfer.lean",
+   "parent": "4c68c3a075678a095d60d3254d50c8a115a87e4c",
+   "statement": "let w := fun k : ℕ => if Nat.Prime k then Real.log (k:ℝ) else 0; let E := fun x : ℝ => Complex.exp (((2*Real.pi*x:ℝ):ℂ)*Complex.I); let S := fun (n : ℕ) (u : ℕ → ℝ) (t : ℝ) => Finset.sum (Finset.range (n+1)) (fun k => (u k:ℂ)*E ((k:ℝ)*t)); let Q := fun n : ℕ => (Nat.log 2 (n+2))^2; let arcs := fun n : ℕ => {t : ℝ | ∃ q a : ℕ, 1≤q ∧ q≤Q n ∧ a≤q ∧ Nat.Coprime a q ∧ |t-(a:ℝ)/(q:ℝ)| ≤ (Q n:ℝ)/((q:ℝ)*(n:ℝ))}; let f := fun (n : ℕ) (t : ℝ) => (S n w t)^2*E (-(n:ℝ)*t); let major := fun n : ℕ => intervalIntegral (fun t => (arcs n).indicator (f n) t) (0:ℝ) 1 MeasureTheory.volume; let minor := fun n : ℕ => intervalIntegral (fun t => (arcs n)ᶜ.indicator (f n) t) (0:ℝ) 1 MeasureTheory.volume; let Q₁ := fun n : ℕ => ⌊(n:ℝ)^(1/3:ℝ)⌋₊; let H := fun n : ℕ => 256 * Q₁ n * Q n; let midArcs := fun n : ℕ => {t : ℝ | ∃ q a : ℕ, 1≤q ∧ q≤Q₁ n ∧ a≤q ∧ Nat.Coprime a q ∧ |t-(a:ℝ)/(q:ℝ)| ≤ (Q n:ℝ)/((q:ℝ)*(n:ℝ))}; let wideArcs := fun n : ℕ => {t : ℝ | ∃ q a : ℕ, 1≤q ∧ q≤Q₁ n ∧ a≤q ∧ Nat.Coprime a q ∧ |t-(a:ℝ)/(q:ℝ)| ≤ (H n:ℝ)/((q:ℝ)*(n:ℝ))}; let medCore := fun n : ℕ => intervalIntegral (fun t => (midArcs n \\ arcs n).indicator (f n) t) (0:ℝ) 1 MeasureTheory.volume; let medSkirt := fun n : ℕ => intervalIntegral (fun t => (wideArcs n \\ midArcs n).indicator (f n) t) (0:ℝ) 1 MeasureTheory.volume; let deepMinor := fun n : ℕ => intervalIntegral (fun t => (wideArcs n)ᶜ.indicator (f n) t) (0:ℝ) 1 MeasureTheory.volume; (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → (∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → -(e * (n : ℝ)) ≤ (deepMinor n).re) → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = n",
+   "statement_sha256": "f0223d0a8a5fb20043bcd464c85b5843073e7ca459f74a7d1db2a4345cd37d4e"
+  },
+  {
+   "i": 8,
+   "lemma": "L-goldbach-cut-6fbd0269e655c6778d9e1985",
+   "module": "Conjectures.Cuts.Task6fbd0269e655c6778d9e1985",
+   "file": "lean/Conjectures/Cuts/Task6fbd0269e655c6778d9e1985.lean",
+   "parent": "615d75cafa601331a92954df84e933c7113e7094",
+   "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+   "statement_sha256": "6d094eedf3ea5bc490cc70fd84444cf9d9e8c71aa13b8b4c2d4aadeefa743bf5"
+  },
+  {
+   "i": 9,
+   "lemma": "L-goldbach-linnik-eleven-all-even-grh",
+   "module": "Conjectures.Goldbach.LinnikElevenAllEvenGrh",
+   "file": "lean/Conjectures/Goldbach/LinnikElevenAllEvenGrh.lean",
+   "parent": "78886fe2fead2c7752effaf5c0975f45578417be",
+   "statement": "(∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) → (∀ n : ℕ, 4 ≤ n → n ≤ 4 * 10 ^ 18 → Even n → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) → ∀ N : ℕ, 26 ≤ N → Even N → (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 11 → ℕ, N = p + q + ∑ i : Fin 11, 2 ^ (a i + 1))",
+   "statement_sha256": "3b4795a29fe4fd5edbb318903f455b5c745c8601994eaed0125f07aa0b13b680"
+  },
+  {
+   "i": 10,
+   "lemma": "L-goldbach-bv-endpoint-split",
+   "module": "Conjectures.Goldbach.BvEndpointSplit",
+   "file": "lean/Conjectures/Goldbach/BvEndpointSplit.lean",
+   "parent": "2bd861bd14342cc028e048681cc5d0bd759643cf",
+   "statement": "let E := fun (X q a : ℕ) => |∑ n ∈ (Finset.Icc 1 X).filter (fun n => Nat.mod n q = Nat.mod a q), (ArithmeticFunction.vonMangoldt : ℕ → ℝ) n - (X : ℝ) / (q.totient : ℝ)|\n(∀ A : ℝ, 0 < A → ∀ b : ℝ, 0 < b → ∃ B : ℕ → ℝ, ∃ X0 : ℕ, ∀ X ≥ X0,\n  (∀ q ∈ Finset.Icc (⌊(X : ℝ) ^ (1 / 2 : ℝ) * (Real.log (X : ℝ)) ^ (-b)⌋₊ + 1) ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, ∀ a, Nat.Coprime a q → E X q a ≤ B q) ∧\n  ∑ q ∈ Finset.Icc (⌊(X : ℝ) ^ (1 / 2 : ℝ) * (Real.log (X : ℝ)) ^ (-b)⌋₊ + 1) ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, B q ≤ (X : ℝ) / Real.log (X : ℝ) ^ A) →\n∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧ ∃ X0 : ℝ, ∀ X : ℕ, (X : ℝ) ≥ X0 →\n  ∃ B : ℕ → ℝ, (∀ q ∈ Finset.Icc 1 ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, ∀ a, Nat.Coprime a q → E X q a ≤ B q) ∧\n  ∑ q ∈ Finset.Icc 1 ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, B q ≤ C * (X : ℝ) / Real.log (X : ℝ) ^ A",
+   "statement_sha256": "ebb544c6bc72ded6b9b1c3760bac315a427d6ab4443a0d77ad37200fe65b216d"
+  },
+  {
+   "i": 11,
+   "lemma": "L-goldbach-finite-post-boundary-through-786432",
+   "module": "Conjectures.Goldbach.FinitePostBoundaryThrough786432",
+   "file": "lean/Conjectures/Goldbach/FinitePostBoundaryThrough786432.lean",
+   "parent": "180f134f9d02903d76487e227bfd9c793b04125f",
+   "statement": "∀ n : ℕ, 4 * 10^18 + 524290 ≤ n → n < 4 * 10^18 + 786434 → 2 ∣ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = n",
+   "statement_sha256": "044fe82463d289c67a1dcbe3593760c351a6262875152fa174b1b9c1c64f11ea"
+  },
+  {
+   "i": 12,
+   "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+   "module": "Conjectures.Goldbach.LiLiuSpectralZeroFreeFactor",
+   "file": "lean/Conjectures/Goldbach/LiLiuSpectralZeroFreeFactor.lean",
+   "parent": "97772cfa41cae11997771653077add6c7c04b820",
+   "statement": "by\n  classical\n  exact ∀ (δ μ η : ℝ), 0 < δ → μ ≠ 0 → 0 < η → η < 1 / 2 →\n    ((∀ q : Quaternion ℝ, 1 - η < q.re →\n        (1 : Quaternion ℝ) - ((4 * μ ^ 2 / δ ^ 2 : ℝ) : Quaternion ℝ) *\n          (q * ((1 : Quaternion ℝ) - q)) ≠ 0) ↔\n      4 * μ ^ 2 * η * (1 - η) ≤ δ ^ 2)",
+   "statement_sha256": "7dc7a12bedb0e61f01b1de92091f5884bd3c83f075d372b4fc9664ecc982db3a"
+  },
+  {
+   "i": 13,
+   "lemma": "L-goldbach-selberg-lambda-abs-sum-identity",
+   "module": "Conjectures.Goldbach.SelbergLambdaAbsSumIdentity",
+   "file": "lean/Conjectures/Goldbach/SelbergLambdaAbsSumIdentity.lean",
+   "parent": "16881b38e834c57f156de796dc2181a498509f10",
+   "statement": "∀ z : ℕ, ∑ d ∈ (Finset.range z).filter (fun d => d % 2 = 1 ∧ ∏ p ∈ d.primeFactors, p = d), (∏ p ∈ d.primeFactors, ((p : ℝ) - 1) / ((p : ℝ) - 2)) * ∑ m ∈ (Finset.range z).filter (fun m => m % 2 = 1 ∧ ∏ p ∈ m.primeFactors, p = m ∧ Nat.Coprime m d ∧ d * m < z), (1 : ℝ) / ∏ p ∈ m.primeFactors, ((p : ℝ) - 2) = ∑ k ∈ (Finset.range z).filter (fun d => d % 2 = 1 ∧ ∏ p ∈ d.primeFactors, p = d), ∏ p ∈ k.primeFactors, (p : ℝ) / ((p : ℝ) - 2)",
+   "statement_sha256": "e0acce8412fdf1108237602c79fcea3c96cd9d0d5354f3b4fd437c9e5b7110cc"
+  },
+  {
+   "i": 14,
+   "lemma": "L-goldbach-linnik-eleven-high-range-reduction",
+   "module": "Conjectures.Goldbach.LinnikElevenHighRangeReduction",
+   "file": "lean/Conjectures/Goldbach/LinnikElevenHighRangeReduction.lean",
+   "parent": "78142e4c3fc84e23b18afb8d810ad5a3ff67f930",
+   "statement": "(∀ (N : ℕ) (c : ℕ → ℝ), (2 ^ 12 - 2) * 2 ^ 61 + 4 * 10 ^ 18 < N → ¬ (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 11 → ℕ, N = p + q + ∑ i : Fin 11, 2 ^ (a i + 1)) → let L : ℕ := Nat.log 2 (101 * N / 800); let Le : ℝ := ((L - 2 : ℕ) : ℝ); let wf : ℕ → ℝ := fun m => if m = 1 ∨ m = L then 1 / 3 else if m = 2 ∨ m + 1 = L then 2 / 3 else 1; let th : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let w : ℕ → ℝ := fun n => Real.sin (Real.pi * (n : ℝ) / (N : ℝ)) ^ 2; let cnt : ℕ → ℝ := fun M => ∑ n ∈ Finset.Ico 1 M, th n * th (M - n) * w n * w (M - n); let W : ℝ := ∑ j ∈ Finset.Icc 2 11, c j * ∑ m : (Fin j → Fin L), (∏ i, wf ((m i : ℕ) + 1) / Le) * (if ∑ i, 2 ^ ((m i : ℕ) + 1) < N then cnt (N - ∑ i, 2 ^ ((m i : ℕ) + 1)) else 0); let bad : ℕ → ℕ := fun j => ((Finset.univ : Finset (Fin j → Fin 4)).filter (fun f => ∑ i, 2 ^ (f i : ℕ) < 11)).card; let U : ℝ := ∑ j ∈ Finset.Ico 2 11, |c j| * (bad j : ℝ) * (N : ℝ) * Real.log (N : ℝ) ^ 2 / Le ^ j; |W| ≤ U) → ((∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) → ∀ N : ℕ, (2 ^ 12 - 2) * 2 ^ 61 + 4 * 10 ^ 18 < N → Even N → ∃ c : ℕ → ℝ, (let L : ℕ := Nat.log 2 (101 * N / 800); let Le : ℝ := ((L - 2 : ℕ) : ℝ); let wf : ℕ → ℝ := fun m => if m = 1 ∨ m = L then 1 / 3 else if m = 2 ∨ m + 1 = L then 2 / 3 else 1; let th : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let w : ℕ → ℝ := fun n => Real.sin (Real.pi * (n : ℝ) / (N : ℝ)) ^ 2; let cnt : ℕ → ℝ := fun M => ∑ n ∈ Finset.Ico 1 M, th n * th (M - n) * w n * w (M - n); let W : ℝ := ∑ j ∈ Finset.Icc 2 11, c j * ∑ m : (Fin j → Fin L), (∏ i, wf ((m i : ℕ) + 1) / Le) * (if ∑ i, 2 ^ ((m i : ℕ) + 1) < N then cnt (N - ∑ i, 2 ^ ((m i : ℕ) + 1)) else 0); let bad : ℕ → ℕ := fun j => ((Finset.univ : Finset (Fin j → Fin 4)).filter (fun f => ∑ i, 2 ^ (f i : ℕ) < 11)).card; let U : ℝ := ∑ j ∈ Finset.Ico 2 11, |c j| * (bad j : ℝ) * (N : ℝ) * Real.log (N : ℝ) ^ 2 / Le ^ j; U < W)) → ((∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) → ∀ N : ℕ, (2 ^ 12 - 2) * 2 ^ 61 + 4 * 10 ^ 18 < N → Even N → (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin 11 → ℕ, N = p + q + ∑ i : Fin 11, 2 ^ (a i + 1)))",
+   "statement_sha256": "f022b6418af1d11d37385e54bf20bd216dee80293ef13b161a4aba557921f289"
+  },
+  {
+   "i": 15,
+   "lemma": "L-goldbach-linnik-short-interval-bridge",
+   "module": "Conjectures.Goldbach.LinnikShortIntervalBridge",
+   "file": "lean/Conjectures/Goldbach/LinnikShortIntervalBridge.lean",
+   "parent": "20c0079a6260589846248fc8bc520e25d5202aa2",
+   "statement": "∀ (K : ℕ) (C X₀ X₁ : ℝ), 0 < C → 1 ≤ X₀ → (∀ X : ℝ, X₀ ≤ X → X ≤ X₁ → ∃ n : ℕ, X ≤ (n : ℝ) ∧ (n : ℝ) ≤ X + C * Real.log X ^ 2 ∧ Even n ∧ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) → ∀ N : ℕ, Even N → X₀ ≤ (N : ℝ) - (2 ^ (K + 1) - 2) → (N : ℝ) - (2 ^ (K + 1) - 2) ≤ X₁ → C * Real.log (N : ℝ) ^ 2 ≤ 2 ^ (K + 1) - 2 - 2 * (K : ℝ) → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ ∃ a : Fin K → ℕ, N = p + q + ∑ i : Fin K, 2 ^ (a i + 1)",
+   "statement_sha256": "dd75c7d54d94cc2edfaf48a38137404cb7c96ece1a4ae7783adcd3df31498d0c"
+  }
+ ]
+}

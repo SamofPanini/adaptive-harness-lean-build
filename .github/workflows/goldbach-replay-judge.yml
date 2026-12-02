@@ -1,0 +1,117 @@
+name: goldbach-replay-judge
+# Replays tasks of the public goldbach-proofs platform: each candidate file is judged by the
+# platform's own checker (tools/check-lean.mjs) at the parent commit of the task's verification.
+on:
+  push:
+    branches: ['gr0j/**']
+    paths: ['goldbach-replay/queue/**']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5   # measured: 1m
+    outputs:
+      tasks: ${{ steps.p.outputs.tasks }}
+      batch: ${{ steps.p.outputs.batch }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        name: Task indices in this batch (one job per task; its candidates share one parent commit)
+        run: |
+          set -eu
+          BATCH="${GITHUB_REF_NAME#gr0j/}"
+          M="goldbach-replay/queue/$BATCH/manifest.json"
+          test "$(jq -r .batch "$M")" = "$BATCH"
+          echo "batch=$BATCH" >> "$GITHUB_OUTPUT"
+          echo "tasks=$(jq -c '[.items[].i] | unique' "$M")" >> "$GITHUB_OUTPUT"
+          jq -c '[.items[].i] | unique' "$M"
+  judge:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340   # calibration-run: per-task build cost not yet measured (public repo, no minute budget)
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.tasks) }}   # max-matrix: 16
+    env:
+      BATCH: ${{ needs.plan.outputs.batch }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL /usr/share/dotnet /opt/microsoft /usr/local/share/powershell /usr/local/share/chromium
+          sudo docker image prune -af >/dev/null 2>&1 || true
+      - name: Parent commit of the task (the tree just before the platform verified it)
+        run: |
+          set -eu
+          W="$RUNNER_TEMP/w"; echo "W=$W" >> "$GITHUB_ENV"; mkdir -p "$W/out"
+          T="$GITHUB_WORKSPACE/goldbach-replay/tasks.json"
+          REV=$(jq -r ".tasks[${{ matrix.i }}].parent" "$T"); FILE=$(jq -r ".tasks[${{ matrix.i }}].file" "$T")
+          git init -q "$W/base"; cd "$W/base"
+          git remote add origin https://github.com/CGandGameEngineLearner/goldbach-proofs
+          git fetch -q --depth 1 origin "$REV"; git checkout -q FETCH_HEAD
+          echo "REV=$REV" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$REV"; test ! -e "$FILE"
+      - name: Pinned toolchain
+        run: |
+          set -eu
+          export ELAN_HOME="$W/elan"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$(cat "$W/base/lean/lean-toolchain")"
+          cd "$W/base/lean"; tc=$(dirname "$("$ELAN_HOME/bin/elan" which lake)")
+          echo "TC_BIN=$tc" >> "$GITHUB_ENV"
+      - name: Prebuilt Mathlib and the trusted parts (the platform's production command; Conjectures moved aside)
+        run: |
+          set -eu
+          cd "$W/base/lean"
+          export PATH="$TC_BIN:$PATH" GOLDBACH_REAL_LAKE="$TC_BIN/lake" GOLDBACH_HOME="$W/queue" LAKE_ARTIFACT_CACHE=false
+          mkdir -p "$W/queue"
+          "$TC_BIN/lake" exe cache get > "$W/out/cache.log" 2>&1
+          mkdir "$W/aside"; mv Conjectures "$W/aside/Conjectures"
+          ../tools/bin/lake build checklemma +Mathlib +ResearchSupport.Defs > "$W/out/prebuild.log" 2>&1
+          mv "$W/aside/Conjectures" Conjectures
+      - name: Restore this task's already-built Conjectures dependencies (same parent commit, same toolchain)
+        id: depcache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ env.W }}/base/lean/.lake/build/lib/lean/Conjectures
+            ${{ env.W }}/base/lean/.lake/build/ir/Conjectures
+          key: gr0-deps-${{ matrix.i }}-${{ env.REV }}-v1
+      - name: Swap space for the verifier (as in the platform's own workflow; without it the runner starves)
+        run: |
+          set -eu
+          d=$(df -m --output=avail,target / /mnt 2>/dev/null | awk 'NR>1' | sort -rn | awk 'NR==1{print $2}')
+          mb=$(( $(df -m --output=avail "$d" | awk 'NR==2{print $1}') - 6144 ))
+          [ "$mb" -le 12288 ] || mb=12288
+          if [ "$mb" -ge 1024 ]; then
+            f="${d%/}/goldbach-swap"
+            sudo fallocate -l "${mb}M" "$f" && sudo chmod 600 "$f"
+            sudo mkswap -q "$f" && sudo swapon "$f"
+          fi
+          free -m
+      - name: Scope check and the platform checker on each candidate of this task
+        run: |
+          set -eu
+          export NODE_BIN=$(dirname "$(command -v node)") GOLDBACH_HOME="$W/queue"
+          python3 -I "$GITHUB_WORKSPACE/goldbach-replay/judge_task.py" "$W/base" "$GITHUB_WORKSPACE/goldbach-replay/tasks.json" ${{ matrix.i }} \
+            "$GITHUB_WORKSPACE/goldbach-replay/queue/$BATCH" "$W/out"
+      - name: Size of the built dependencies (for the cache budget)
+        if: always()
+        run: du -sh "$W/base/lean/.lake/build/lib/lean/Conjectures" "$W/base/lean/.lake/build/ir/Conjectures" 2>/dev/null || true
+      - name: Save the built dependencies for later rounds of this task
+        if: always() && steps.depcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ env.W }}/base/lean/.lake/build/lib/lean/Conjectures
+            ${{ env.W }}/base/lean/.lake/build/ir/Conjectures
+          key: gr0-deps-${{ matrix.i }}-${{ env.REV }}-v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gr0j-${{ matrix.i }}
+          path: ${{ env.W }}/out
+          if-no-files-found: error
