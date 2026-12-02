@@ -18,6 +18,7 @@
   W4 swap       调用 check-lean 的 job 没有建 swap 的步骤 ⇒ FAIL。〔实例：runner 被饿死，平台 workflow 早有此步〕
   W5 matrix     动态矩阵（fromJSON）须在 matrix 行注释 `# max-matrix: <N>`，供预算计算 ⇒ 否则 FAIL。
   W6 stdlib     仓内 .py 与 Python 标准库模块同名 ⇒ FAIL。〔实例：名为 select.py 的脚本遮蔽了标准库 select〕
+  W7 parity     第三方 workflow 复现须有对照表；闸门看不到上游文件，无法检查步骤是否列全。
   P1 新提交     推到某 workflow 的触发分支时，被推的提交若已在别的远端分支上 ⇒ FAIL（GitHub 不会起 run）。〔实例：发生过两次〕
   P2 预算       本月已用分钟 ＋ 本次推送可能触发的最坏分钟（矩阵大小 × timeout）> 月度额度 − 保留量 ⇒ FAIL。
                 额度与保留量读 tools/actions_budget.json。临时放行：ALLOW_ACTIONS_OVER=1（须经仓库所有者同意）。
@@ -47,9 +48,95 @@ def jobs_of(doc):
     return (doc or {}).get('jobs') or {}
 
 
+def origin_repo(path):
+    result = subprocess.run(['git', 'remote', 'get-url', 'origin'], capture_output=True, text=True)
+    match = re.fullmatch(r'(?:https?://github\.com/|ssh://git@github\.com/|git@github\.com:)([^/\s]+)/([^/\s]+?)(?:\.git)?/?', result.stdout.strip(), re.I)
+    if result.returncode or not match:
+        sys.exit('W7 %s:1: 无法从 git remote get-url origin 获取 GitHub owner/repo' % path)
+    return (match.group(1) + '/' + match.group(2)).lower()
+
+
+def lint_parity(path, lines):
+    import yaml
+    own = origin_repo(path)
+    node = yaml.compose(path.read_text())
+    def mapping(n):
+        return {k.value: v for k, v in n.value} if isinstance(n, yaml.MappingNode) else {}
+    jobs = mapping(mapping(node).get('jobs'))
+    hits = []
+    command = re.compile(r'\bgit\s+(?:remote\s+add\s+\S+|clone)\s+https://github\.com/([\w.-]+/[\w.-]+)', re.I)
+    for job in jobs.values():
+        steps = mapping(job).get('steps')
+        if not isinstance(steps, yaml.SequenceNode):
+            continue
+        for step in steps.value:
+            fields = mapping(step)
+            run = fields.get('run')
+            if isinstance(run, yaml.ScalarNode):
+                for i in range(run.start_mark.line, min(run.end_mark.line + 1, len(lines))):
+                    text = lines[i].split('#', 1)[0]
+                    for match in command.finditer(text):
+                        target = re.sub(r'\.git$', '', match.group(1), flags=re.I).lower()
+                        if target != own:
+                            hits.append(i + 1)
+            uses = fields.get('uses')
+            with_fields = mapping(fields.get('with'))
+            repository = with_fields.get('repository')
+            if (isinstance(uses, yaml.ScalarNode) and re.fullmatch(r'actions/checkout(?:@[^\s]+)?', uses.value, re.I)
+                    and isinstance(repository, yaml.ScalarNode)):
+                target = re.sub(r'\.git$', '', repository.value, flags=re.I).lower()
+                if re.fullmatch(r'[\w.-]+/[\w.-]+', target) and target != own:
+                    hits.append(repository.start_mark.line + 1)
+    if not hits:
+        return []
+    where = '%s:%s' % (path.relative_to(ROOT) if path.is_relative_to(ROOT) else path, min(hits))
+    markers = [(i, re.fullmatch(r'\s*#\s*parity-table:\s*(.*?)\s*', line)) for i, line in enumerate(lines, 1)]
+    markers = [(i, m.group(1)) for i, m in markers if m]
+    if len(markers) != 1:
+        return ['W7 %s: 须恰有一行 parity-table，实有 %d 行' % (where, len(markers))]
+    line_no, name = markers[0]
+    relative = Path(name)
+    table = (ROOT / relative).resolve()
+    if not name or relative.is_absolute() or not table.is_relative_to(ROOT.resolve()):
+        return ['W7 %s:%d: parity-table 必须为仓库内相对路径' % (path, line_no)]
+    if not table.is_file():
+        return ['W7 %s:%d: 对照表 %s 不存在' % (path, line_no, name)]
+    table_lines = table.read_text().splitlines()
+    errors = []
+    if not any(re.fullmatch(r'upstream:\s*[\w.-]+/[\w.-]+@[0-9a-fA-F]{40}:[^\s]+\s*', line) for line in table_lines[:5]):
+        errors.append('W7 %s:1: 前 5 行缺合格 upstream' % name)
+    def cells(line):
+        return [cell.strip() for cell in line.strip().strip('|').split('|')]
+    header = next((i for i in range(len(table_lines) - 1)
+                   if cells(table_lines[i]) == ['对方步骤', '我方处置', '理由']
+                   and len(cells(table_lines[i + 1])) == 3
+                   and all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells(table_lines[i + 1]))), None)
+    if header is None:
+        errors.append('W7 %s:1: 缺少三列表头及分隔行' % name)
+        return errors
+    rows = []
+    for i in range(header + 2, len(table_lines)):
+        line = table_lines[i]
+        if '|' not in line or not line.strip():
+            break
+        row = cells(line)
+        rows.append(i)
+        if len(row) != 3:
+            errors.append('W7 %s:%d: 数据行必须有三列' % (name, i + 1))
+        elif row[1] not in ('照搬', '改写', '省略'):
+            errors.append('W7 %s:%d: 非法处置值 %s' % (name, i + 1, row[1]))
+        elif row[1] in ('改写', '省略') and not row[2]:
+            errors.append('W7 %s:%d: %s 的理由为空' % (name, i + 1, row[1]))
+    if not rows:
+        errors.append('W7 %s:%d: 对照表没有数据行' % (name, header + 2))
+    # 本地闸门无法读取上游文件，因此不能验证是否列全上游步骤。
+    return errors
+
+
 def lint_workflow(path):
     errs = []
     doc, lines = load(path), raw_lines(path)
+    errs += lint_parity(path, lines)
     for name, job in jobs_of(doc).items():
         tm = job.get('timeout-minutes')
         line = next((l for l in lines if re.match(r'[ \t]+timeout-minutes:[ \t]*%s\b' % re.escape(str(tm)), l)), '') if tm else ''
