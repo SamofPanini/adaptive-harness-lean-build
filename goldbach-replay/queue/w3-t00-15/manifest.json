@@ -1,0 +1,17 @@
+{
+  "batch": "w3-t00-15",
+  "items": [
+    {
+      "id": "10-B-r3",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "12-B-r3",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+      "candidate_timeout_s": 1200
+    }
+  ]
+}
