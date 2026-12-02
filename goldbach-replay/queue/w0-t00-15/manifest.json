@@ -1,0 +1,77 @@
+{
+  "batch": "w0-t00-15",
+  "items": [
+    {
+      "id": "03-B-r0",
+      "i": 3,
+      "lemma": "L-goldbach-rfc11-top316-lower-seam-extension",
+      "candidate_timeout_s": 6045
+    },
+    {
+      "id": "03-N0-r0",
+      "i": 3,
+      "lemma": "L-goldbach-rfc11-top316-lower-seam-extension",
+      "candidate_timeout_s": 6045
+    },
+    {
+      "id": "10-B-r0",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "10-N0-r0",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "12-B-r0",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "12-N0-r0",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "13-B-r0",
+      "i": 13,
+      "lemma": "L-goldbach-selberg-lambda-abs-sum-identity",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "13-N0-r0",
+      "i": 13,
+      "lemma": "L-goldbach-selberg-lambda-abs-sum-identity",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "14-B-r0",
+      "i": 14,
+      "lemma": "L-goldbach-linnik-eleven-high-range-reduction",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "14-N0-r0",
+      "i": 14,
+      "lemma": "L-goldbach-linnik-eleven-high-range-reduction",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "15-B-r0",
+      "i": 15,
+      "lemma": "L-goldbach-linnik-short-interval-bridge",
+      "candidate_timeout_s": 1200
+    },
+    {
+      "id": "15-N0-r0",
+      "i": 15,
+      "lemma": "L-goldbach-linnik-short-interval-bridge",
+      "candidate_timeout_s": 1200
+    }
+  ]
+}
