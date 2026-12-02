@@ -8,6 +8,8 @@
 
 状态：搭建中（R1）。
 
+另有 [`goldbach-replay/`](goldbach-replay/README.md)：在公开平台 goldbach-proofs 已验证的题目上重放该平台自己的判定器（版本取各题父提交钉住的 toolchain 与 Mathlib，不受上面的版本约束）。
+
 ## 怎么手动触发
 
 在 GitHub Actions 的 **Verify Lean fixtures** 页面选择 **Run workflow**。`fixtures` 是空格分隔的路径或通配符；留空选用公开 fixture。`mathlib_rev` 可覆盖默认版本；`extra_b64` 可注入一份 base64 编码的 Lean 文件。收据和日志位于运行生成的 `lean-receipts` artifact。
