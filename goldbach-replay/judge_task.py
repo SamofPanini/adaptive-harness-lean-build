@@ -11,14 +11,16 @@ For each manifest item {id, i, lemma, statement_of?}:
   exit 124 or 137            -> TIMEOUT (per-candidate limit: item or manifest `candidate_timeout_s`, default 1200, at most 10800)
   exit 3 or anything else    -> CHECKER_FAULT
 `statement_of` (default: i) picks whose recorded statement the candidate is checked against.
-The log returned is stdout + stderr of the checker, first 3000 and last 1000 characters.
+The log returned is stdout + stderr of the checker, first 3000 and last 1000 characters. check-lean passes on
+only the last lines of a failed build, so (as the platform workflow does) every lake call goes through
+lake-log.sh, which keeps the full output, and the first errors of each failed build are put at the top of the log.
 Fail-closed: no items for this task, a missing candidate file, a lemma that does not match tasks.json,
 or the task file already present at the parent commit stops the job.
 
 Usage: judge_task.py <base> <tasks.json> <i> <batch dir with manifest.json and candidates> <out dir>
 Environment: TC_BIN, NODE_BIN, GOLDBACH_HOME.
 """
-import json, os, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from scope import scope
@@ -47,7 +49,35 @@ if target.exists():
 OUT.mkdir(parents=True, exist_ok=True)
 env = {'HOME': os.environ['HOME'], 'LANG': 'C.UTF-8',
        'PATH': '%s:%s:/usr/bin:/bin' % (os.environ['TC_BIN'], os.environ['NODE_BIN']),
-       'GOLDBACH_REAL_LAKE': os.environ['TC_BIN'] + '/lake', 'GOLDBACH_HOME': os.environ['GOLDBACH_HOME']}
+       'GOLDBACH_REAL_LAKE': str(Path(__file__).resolve().parent / 'lake-log.sh'), 'LAKE_REAL': os.environ['TC_BIN'] + '/lake',
+       'GOLDBACH_HOME': os.environ['GOLDBACH_HOME']}
+if not os.access(env['GOLDBACH_REAL_LAKE'], os.X_OK):
+    sys.exit('stop: lake-log.sh is not executable')
+FIRST = re.compile(r'^lake |^error|^\u2716|: error')
+
+
+def first_errors(builds):
+    """Same selection as the platform workflow: per failed build, cmd+out+err without the module-system notice,
+    up to 8 matching lines, each with the 15 lines after it."""
+    parts = []
+    for b in sorted(builds.iterdir()):
+        cmd = (b / 'cmd').read_text(encoding='utf-8', errors='replace') if (b / 'cmd').exists() else ''
+        if not cmd or cmd.rstrip().endswith('(exit 0)'):
+            continue
+        text = cmd + ''.join((b / f).read_text(encoding='utf-8', errors='replace') for f in ('out', 'err') if (b / f).exists())
+        lines = [l for l in text.splitlines() if 'designed for use with the module system' not in l]
+        keep, hits = set(), 0
+        for n, l in enumerate(lines):
+            if FIRST.search(l):
+                hits += 1
+                if hits > 8:
+                    break
+                keep.update(range(n, min(n + 16, len(lines))))
+        if keep:
+            parts.append('----- first errors of a build that failed -----\n' + '\n'.join(lines[n] for n in sorted(keep)) + '\n')
+    return ''.join(parts)
+
+
 rows = []
 for x in items:
     j = x.get('statement_of', I)
@@ -61,6 +91,9 @@ for x in items:
         row.update(verdict='REJECTED', stage='scope', exit=None, seconds=0, reason=log.splitlines()[0])
     else:
         target.write_text(src, encoding='utf-8')
+        builds = OUT / ('builds-%s' % x['id'])
+        builds.mkdir()
+        env['GOLDBACH_BUILD_LOGS'] = str(builds)
         t0 = time.time()
         try:
             r = subprocess.run(['timeout', '-k', '30', str(int(x.get('candidate_timeout_s', LIMIT))), 'node', 'tools/check-lean.mjs', t['file'], str(stmt), 'check'],
@@ -68,7 +101,7 @@ for x in items:
             code, so, se = r.returncode, r.stdout.decode('utf-8', 'replace'), r.stderr.decode('utf-8', 'replace')
         finally:
             target.unlink()
-        log = so + ('\n--- stderr ---\n' + se if se.strip() else '')
+        log = (first_errors(builds) if code != 0 else '') + so + ('\n--- stderr ---\n' + se if se.strip() else '')
         lines = [l for l in so.splitlines() if l.strip()]
         rej = [l for l in lines if l.startswith('REJECTED')]
         v = {0: 'ACCEPTED', 1: 'REJECTED', 124: 'TIMEOUT', 137: 'TIMEOUT'}.get(code, 'CHECKER_FAULT')
