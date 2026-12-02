@@ -163,6 +163,8 @@ def worst_minutes(path):
 
 
 def month_used():
+    """本月本仓实际运行的 job 分钟（按 job 起止取整累加）。只算拿到 runner 的 job：排队后被取消的 job 也带 started_at，
+    12-02 曾因此把 1,808 分算成 3,697 分（与账单 1,809 分对照查出）。"""
     start = datetime.date.today().replace(day=1).isoformat()
     out = subprocess.run(['gh', 'api', '--paginate', 'repos/%s/actions/runs?created=>=%s&per_page=100' % (REPO, start),
                           '-q', '.workflow_runs[].id'], capture_output=True, text=True)
@@ -171,7 +173,7 @@ def month_used():
     used = 0
     for rid in out.stdout.split():
         j = subprocess.run(['gh', 'api', 'repos/%s/actions/runs/%s/jobs?per_page=100' % (REPO, rid), '-q',
-                            '.jobs[]|select(.started_at!=null)|[.started_at,(.completed_at//"")]|@tsv'],
+                            '.jobs[]|select(.started_at!=null and (.runner_name//"")!="")|[.started_at,(.completed_at//"")]|@tsv'],
                            capture_output=True, text=True)
         for l in j.stdout.splitlines():
             a, b = (l.split('\t') + [''])[:2]
