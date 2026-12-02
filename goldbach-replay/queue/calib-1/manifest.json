@@ -1,0 +1,182 @@
+{
+  "batch": "calib-1",
+  "items": [
+    {
+      "id": "c1-00-pos",
+      "i": 0,
+      "lemma": "L-goldbach-cut-09d6deb0cd8ac6095c15f4bf"
+    },
+    {
+      "id": "c1-00-neg",
+      "i": 0,
+      "lemma": "L-goldbach-cut-09d6deb0cd8ac6095c15f4bf",
+      "statement_of": 1
+    },
+    {
+      "id": "c1-01-pos",
+      "i": 1,
+      "lemma": "L-goldbach-cut-aed3b0d3a855f85f9952a558"
+    },
+    {
+      "id": "c1-01-neg",
+      "i": 1,
+      "lemma": "L-goldbach-cut-aed3b0d3a855f85f9952a558",
+      "statement_of": 2
+    },
+    {
+      "id": "c1-02-pos",
+      "i": 2,
+      "lemma": "L-goldbach-cut-31d10d83c9e7c45cb4a3a1a1"
+    },
+    {
+      "id": "c1-02-neg",
+      "i": 2,
+      "lemma": "L-goldbach-cut-31d10d83c9e7c45cb4a3a1a1",
+      "statement_of": 3
+    },
+    {
+      "id": "c1-03-pos",
+      "i": 3,
+      "lemma": "L-goldbach-rfc11-top316-lower-seam-extension"
+    },
+    {
+      "id": "c1-03-neg",
+      "i": 3,
+      "lemma": "L-goldbach-rfc11-top316-lower-seam-extension",
+      "statement_of": 4
+    },
+    {
+      "id": "c1-04-pos",
+      "i": 4,
+      "lemma": "L-goldbach-cut-a72f1e6a2739ec34a31b5ec0"
+    },
+    {
+      "id": "c1-04-neg",
+      "i": 4,
+      "lemma": "L-goldbach-cut-a72f1e6a2739ec34a31b5ec0",
+      "statement_of": 5
+    },
+    {
+      "id": "c1-05-pos",
+      "i": 5,
+      "lemma": "L-goldbach-cut-4ebebaabe61f88e59ca9776b"
+    },
+    {
+      "id": "c1-05-neg",
+      "i": 5,
+      "lemma": "L-goldbach-cut-4ebebaabe61f88e59ca9776b",
+      "statement_of": 6
+    },
+    {
+      "id": "c1-06-pos",
+      "i": 6,
+      "lemma": "L-goldbach-cut-6f12aa5e951b69594961b022"
+    },
+    {
+      "id": "c1-06-neg",
+      "i": 6,
+      "lemma": "L-goldbach-cut-6f12aa5e951b69594961b022",
+      "statement_of": 7
+    },
+    {
+      "id": "c1-07-pos",
+      "i": 7,
+      "lemma": "L-goldbach-frontier-grh-goldbach-transfer"
+    },
+    {
+      "id": "c1-07-neg",
+      "i": 7,
+      "lemma": "L-goldbach-frontier-grh-goldbach-transfer",
+      "statement_of": 8
+    },
+    {
+      "id": "c1-08-pos",
+      "i": 8,
+      "lemma": "L-goldbach-cut-6fbd0269e655c6778d9e1985"
+    },
+    {
+      "id": "c1-08-neg",
+      "i": 8,
+      "lemma": "L-goldbach-cut-6fbd0269e655c6778d9e1985",
+      "statement_of": 9
+    },
+    {
+      "id": "c1-09-pos",
+      "i": 9,
+      "lemma": "L-goldbach-linnik-eleven-all-even-grh"
+    },
+    {
+      "id": "c1-09-neg",
+      "i": 9,
+      "lemma": "L-goldbach-linnik-eleven-all-even-grh",
+      "statement_of": 10
+    },
+    {
+      "id": "c1-10-pos",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split"
+    },
+    {
+      "id": "c1-10-neg",
+      "i": 10,
+      "lemma": "L-goldbach-bv-endpoint-split",
+      "statement_of": 11
+    },
+    {
+      "id": "c1-11-pos",
+      "i": 11,
+      "lemma": "L-goldbach-finite-post-boundary-through-786432"
+    },
+    {
+      "id": "c1-11-neg",
+      "i": 11,
+      "lemma": "L-goldbach-finite-post-boundary-through-786432",
+      "statement_of": 12
+    },
+    {
+      "id": "c1-12-pos",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor"
+    },
+    {
+      "id": "c1-12-neg",
+      "i": 12,
+      "lemma": "L-goldbach-li-liu-spectral-zero-free-factor",
+      "statement_of": 13
+    },
+    {
+      "id": "c1-13-pos",
+      "i": 13,
+      "lemma": "L-goldbach-selberg-lambda-abs-sum-identity"
+    },
+    {
+      "id": "c1-13-neg",
+      "i": 13,
+      "lemma": "L-goldbach-selberg-lambda-abs-sum-identity",
+      "statement_of": 14
+    },
+    {
+      "id": "c1-14-pos",
+      "i": 14,
+      "lemma": "L-goldbach-linnik-eleven-high-range-reduction"
+    },
+    {
+      "id": "c1-14-neg",
+      "i": 14,
+      "lemma": "L-goldbach-linnik-eleven-high-range-reduction",
+      "statement_of": 15
+    },
+    {
+      "id": "c1-15-pos",
+      "i": 15,
+      "lemma": "L-goldbach-linnik-short-interval-bridge"
+    },
+    {
+      "id": "c1-15-neg",
+      "i": 15,
+      "lemma": "L-goldbach-linnik-short-interval-bridge",
+      "statement_of": 0
+    }
+  ],
+  "candidate_timeout_s": 9000
+}
