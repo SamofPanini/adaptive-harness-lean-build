@@ -1,0 +1,13 @@
+name: dyn
+on:
+  push:
+    branches: [dyn-x]
+jobs:
+  j:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.tasks) }}
+    steps:
+      - run: echo hi

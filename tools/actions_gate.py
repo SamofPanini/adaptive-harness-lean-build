@@ -6,6 +6,7 @@
   prepush                 git pre-push 钩子入口（stdin 为 git 传入的 ref 行）：只 lint 本次推送改动的或会触发的 workflow ＋ W6
                           ＋ 触发分支检查 ＋ 分钟预算。
   budget                  只打印本月已用分钟与余量。
+  selftest                用 tools/gate_fixtures/ 的反例与正例自测判据（prepush 每次先跑）。
 
 判据
   W1 tee        run 块里有「非 echo／printf 的命令 | tee」却没有 `pipefail` ⇒ FAIL。〔实例：脚本中途停机，被 tee 吞成 success〕
@@ -108,6 +109,21 @@ def lint_stdlib():
     return out
 
 
+def selftest():
+    """闸门自测：tools/gate_fixtures/ 里的反例必须报出 expect.json 所列判据码（按次数），正例必须零报。
+    闸门自己出漏洞时（如 12-02 动态矩阵写法被算成 1），这里先失败。"""
+    fx = ROOT / 'tools' / 'gate_fixtures'
+    exp = json.loads((fx / 'expect.json').read_text())
+    errs = []
+    for name, codes in exp.items():
+        if not name.endswith('.yml'):
+            continue
+        got = sorted(e.split()[0] for e in lint_workflow(fx / name))
+        if got != sorted(codes):
+            errs.append('SELFTEST %s：应报 %s，实报 %s' % (name, sorted(codes), got))
+    return errs
+
+
 def lint(paths=None):
     paths = [Path(p) for p in paths] if paths else sorted(WF.glob('*.yml'))
     errs = []
@@ -172,7 +188,7 @@ def budget_cfg():
 def prepush(stdin):
     remote = sys.argv[2] if len(sys.argv) > 2 else 'origin'
     worst, hits, touched = 0, [], set()
-    errs = lint_stdlib()
+    errs = selftest() + lint_stdlib()
     for line in stdin.splitlines():
         parts = line.split()
         if len(parts) != 4 or parts[1] == '0' * 40:
@@ -220,6 +236,8 @@ def main():
         errs = lint(sys.argv[2:])
     elif cmd == 'prepush':
         errs = prepush(sys.stdin.read())
+    elif cmd == 'selftest':
+        errs = selftest()
     elif cmd == 'budget':
         cfg, used = budget_cfg(), month_used()
         print('本月已用约 %s 分；额度 %d，保留 %d' % (used, cfg['monthly_minutes'], cfg['reserve_minutes']))

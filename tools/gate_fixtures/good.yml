@@ -1,0 +1,21 @@
+name: good
+on:
+  push:
+    branches: [good-x]
+jobs:
+  j:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20   # measured: 10m
+    strategy:
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.tasks) }}   # max-matrix: 4
+    steps:
+      - run: |
+          set -euo pipefail
+          python3 build.py | tee log.txt
+          echo done | tee -a x.txt
+          df -h / | tail -1
+      - shell: bash {0}
+        run: |
+          for c in pos neg; do node tools/check-lean.mjs f s check; done
+      - run: sudo swapon /swapfile
